@@ -1,8 +1,14 @@
 import React from 'react'
 import { GetCredential } from '@adobe/gatsby-theme-aio/src/components/GetCredential';
-import platform from "./images/platform.png";
+import icon from "./images/adobe-analytics.png";
 
 const GetCredentialOAuthS2s = () => {
+  const credentialRef = useRef(null);
+
+  useEffect(() => {
+    console.log('GetCredentialOAuthS2s component mounted');
+    console.log('Credential ref:', credentialRef.current);
+  }, []);
     
   return (
 
@@ -16,7 +22,7 @@ const GetCredentialOAuthS2s = () => {
         <GetCredential.Form.CredentialName label="Credential name" description="The credential name must be unique, use alphanumeric characters, and between 6 and 45 characters long. A project will be automatically created with the same name in Adobe Developer Console." range="45" />
 
         <GetCredential.Form.Products label="Included products and services">
-          <GetCredential.Form.Product label="Adobe Analytics" icon={platform} />
+          <GetCredential.Form.Product label="Adobe Analytics" icon={icon} />
         </GetCredential.Form.Products>
 
         <GetCredential.Form.AdobeDeveloperConsole label='By checking this box, you agree to' linkText="Adobe Developer Terms of Use" href="https://wwwimages2.adobe.com/content/dam/cc/en/legal/servicetou/Adobe-Developer-Additional-Terms_en-US_20230822.pdf" />
